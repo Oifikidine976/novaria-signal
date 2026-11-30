@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "titre": "Nid-de-poule dangereux",
+    "description": "Un trou profond sur la chaussée, les voitures font des écarts pour l'éviter.",
+    "categorie": "Voirie",
+    "quartier": "Centre-ville",
+    "adresse": "Avenue de la République, devant la pharmacie",
+    "photo": null,
+    "statut": "Nouveau",
+    "dateCreation": "2026-11-27T08:15:00Z",
+    "historique": [
+      { "date": "2026-11-27T08:15:00Z", "statut": "Nouveau", "texte": "Signalement reçu" }
+    ]
+  },
+  {
+    "id": 2,
+    "titre": "Lampadaire éteint",
+    "description": "Le lampadaire ne s'allume plus depuis trois soirs, la rue est très sombre.",
+    "categorie": "Éclairage public",
+    "quartier": "Le Port",
+    "adresse": "Rue des Pêcheurs, près du quai 2",
+    "photo": null,
+    "statut": "Pris en charge",
+    "dateCreation": "2026-11-25T18:40:00Z",
+    "historique": [
+      { "date": "2026-11-25T18:40:00Z", "statut": "Nouveau", "texte": "Signalement reçu" },
+      { "date": "2026-11-26T09:00:00Z", "statut": "Pris en charge", "texte": "Transmis au service éclairage" }
+    ]
+  },
+  {
+    "id": 3,
+    "titre": "Dépôt sauvage de déchets",
+    "description": "Des sacs poubelles et un vieux matelas sont abandonnés sur le trottoir.",
+    "categorie": "Déchets",
+    "quartier": "Les Hauts",
+    "adresse": "Chemin des Lilas, à côté de l'arrêt de bus",
+    "photo": null,
+    "statut": "En cours",
+    "dateCreation": "2026-11-23T10:05:00Z",
+    "historique": [
+      { "date": "2026-11-23T10:05:00Z", "statut": "Nouveau", "texte": "Signalement reçu" },
+      { "date": "2026-11-23T14:00:00Z", "statut": "Pris en charge", "texte": "Transmis au service propreté" },
+      { "date": "2026-11-24T08:30:00Z", "statut": "En cours", "texte": "Enlèvement prévu demain matin" }
+    ]
+  },
+  {
+    "id": 4,
+    "titre": "Banc cassé",
+    "description": "La planche du banc est cassée, quelqu'un pourrait se blesser en s'asseyant.",
+    "categorie": "Mobilier urbain",
+    "quartier": "Quartier de la Gare",
+    "adresse": "Place de la Gare, côté fontaine",
+    "photo": null,
+    "statut": "Résolu",
+    "dateCreation": "2026-11-18T16:20:00Z",
+    "historique": [
+      { "date": "2026-11-18T16:20:00Z", "statut": "Nouveau", "texte": "Signalement reçu" },
+      { "date": "2026-11-19T09:00:00Z", "statut": "Pris en charge", "texte": "Transmis au service voirie" },
+      { "date": "2026-11-21T11:00:00Z", "statut": "Résolu", "texte": "Banc réparé" }
+    ]
+  },
+  {
+    "id": 5,
+    "titre": "Feu tricolore en panne",
+    "description": "Le feu reste au rouge dans les deux sens, cela crée des bouchons.",
+    "categorie": "Circulation",
+    "quartier": "Novaria Nord",
+    "adresse": "Carrefour du boulevard Nord",
+    "photo": null,
+    "statut": "Rejeté",
+    "dateCreation": "2026-11-20T07:50:00Z",
+    "historique": [
+      { "date": "2026-11-20T07:50:00Z", "statut": "Nouveau", "texte": "Signalement reçu" },
+      { "date": "2026-11-20T10:30:00Z", "statut": "Rejeté", "texte": "Déjà signalé, intervention en cours" }
+    ]
+  }
+]

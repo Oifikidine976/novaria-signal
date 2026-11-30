@@ -1,0 +1,23 @@
+{
+  "categories": [
+    "Voirie",
+    "Éclairage public",
+    "Déchets",
+    "Mobilier urbain",
+    "Circulation"
+  ],
+  "quartiers": [
+    "Centre-ville",
+    "Le Port",
+    "Les Hauts",
+    "Quartier de la Gare",
+    "Novaria Nord"
+  ],
+  "statuts": [
+    "Nouveau",
+    "Pris en charge",
+    "En cours",
+    "Résolu",
+    "Rejeté"
+  ]
+}
