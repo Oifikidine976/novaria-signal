@@ -4,7 +4,7 @@ import { CONFIG } from './config.js';
 const CLE = 'novaria-signalements';
 const CLE_UTILISATEURS = 'novaria-utilisateurs';
 const CLE_SESSION = 'novaria-session';
-const DUREE_SESSION = 30 * 60 * 1000; // 30 minutes, en millisecondes
+const DUREE_SESSION = 2 * 60 * 60 * 1000; // 2 heures, en millisecondes
 
 // 1. Attendre un moment, comme un vrai réseau (code du prof)
 function attendre(ms, signal) {

@@ -49,6 +49,8 @@ async function verifierConnexion() {
     lien.href = 'connexion.html';
     lien.textContent = 'Se connecter ou créer un compte';
     message.append(lien);
+  } else {
+    formulaire.hidden = false;
   }
 }
 
@@ -94,6 +96,113 @@ function verifierChamps() {
   return erreurs;
 }
 
+// La photo : formats acceptés et taille maximale (CF-03)
+const champPhoto = document.getElementById('photo');
+const FORMATS_ACCEPTES = ['image/jpeg', 'image/png'];
+const TAILLE_MAX = 5 * 1024 * 1024; // 5 Mo, en octets
+let photoChoisie = null;
+
+champPhoto.addEventListener('change', function () {
+  // On repart de zéro à chaque nouveau choix
+  document.getElementById('erreur-photo').textContent = '';
+  champPhoto.removeAttribute('aria-invalid');
+  photoChoisie = null;
+
+  const fichier = champPhoto.files[0];
+  if (!fichier) {
+    return; // aucun fichier choisi
+  }
+
+  if (!FORMATS_ACCEPTES.includes(fichier.type)) {
+    afficherErreur('photo', 'Format refusé : choisissez une image JPEG ou PNG.');
+    champPhoto.value = ''; // on retire le fichier refusé, le reste du formulaire ne bouge pas
+    return;
+  }
+
+  if (fichier.size > TAILLE_MAX) {
+    const tailleEnMo = (fichier.size / 1024 / 1024).toFixed(1);
+    afficherErreur('photo', 'Photo trop lourde (' + tailleEnMo + ' Mo) : 5 Mo maximum.');
+    champPhoto.value = '';
+    return;
+  }
+
+  photoChoisie = fichier; // la photo est acceptée
+});
+
+// Le brouillon : la saisie est gardée en cas d'échec ou de rechargement
+const CLE_BROUILLON = 'novaria-brouillon';
+const CHAMPS_BROUILLON = ['titre', 'description', 'categorie', 'quartier', 'adresse'];
+
+// Enregistre la saisie actuelle
+function sauverBrouillon() {
+  const brouillon = {};
+  for (const champ of CHAMPS_BROUILLON) {
+    brouillon[champ] = document.getElementById(champ).value;
+  }
+  localStorage.setItem(CLE_BROUILLON, JSON.stringify(brouillon));
+}
+
+// Remet la saisie enregistrée dans les champs (s'il y en a une)
+function restaurerBrouillon() {
+  const texte = localStorage.getItem(CLE_BROUILLON);
+  if (texte === null) {
+    return; // pas de brouillon
+  }
+  const brouillon = JSON.parse(texte);
+  for (const champ of CHAMPS_BROUILLON) {
+    if (brouillon[champ]) {
+      document.getElementById(champ).value = brouillon[champ];
+    }
+  }
+}
+
+// À chaque frappe ou choix dans le formulaire, on enregistre
+formulaire.addEventListener('input', sauverBrouillon);
+
+// La géolocalisation (CF-05) : remplir l'adresse avec la position du téléphone
+const boutonLocaliser = document.getElementById('localiser');
+const champAdresse = document.getElementById('adresse');
+let position = null; // { latitude, longitude } une fois la position trouvée
+
+// En cas de refus ou d'échec : on explique, et la saisie manuelle reste possible (CF-04)
+function localisationImpossible(texte) {
+  document.getElementById('erreur-adresse').textContent = texte;
+  boutonLocaliser.disabled = false;
+  boutonLocaliser.textContent = 'Utiliser ma position';
+  champAdresse.focus();
+}
+
+boutonLocaliser.addEventListener('click', function () {
+  if (!navigator.geolocation) {
+    localisationImpossible("Votre appareil ne permet pas la localisation : saisissez l'adresse ou un point de repère.");
+    return;
+  }
+
+  document.getElementById('erreur-adresse').textContent = '';
+  boutonLocaliser.disabled = true;
+  boutonLocaliser.textContent = 'Localisation en cours…';
+
+  navigator.geolocation.getCurrentPosition(
+    // 1. Réussite : on remplit le champ adresse avec les coordonnées
+    function (resultat) {
+      position = {
+        latitude: resultat.coords.latitude,
+        longitude: resultat.coords.longitude
+      };
+      champAdresse.value = 'Position GPS : ' +
+        position.latitude.toFixed(5) + ', ' + position.longitude.toFixed(5);
+      sauverBrouillon(); // le champ a changé sans frappe : on enregistre quand même
+      boutonLocaliser.disabled = false;
+      boutonLocaliser.textContent = 'Utiliser ma position';
+    },
+    // 2. Refus ou échec
+    function () {
+      localisationImpossible("Localisation refusée ou impossible : saisissez l'adresse ou un point de repère.");
+    },
+    { timeout: 10000 } // on n'attend pas plus de 10 secondes
+  );
+});
+
 // Affiche le message général (enErreur = true pour le style rouge)
 function afficherMessage(texte, enErreur) {
   message.textContent = texte;
@@ -119,10 +228,19 @@ async function envoyer() {
     adresse: document.getElementById('adresse').value.trim()
   };
 
+  if (photoChoisie !== null) {
+    signalement.photo = photoChoisie.name;
+  }
+  if (position !== null) {
+    signalement.latitude = position.latitude;
+    signalement.longitude = position.longitude;
+  }
+
   try {
     const reponse = await requete('POST', '/signalements', signalement);
 
     if (reponse.status === 201) {
+      localStorage.removeItem(CLE_BROUILLON); // envoyé : le brouillon ne sert plus
       // Succès : on va à la confirmation avec le numéro donné par le serveur
       window.location.href = 'confirmation.html?id=' + reponse.donnees.id;
       return;
@@ -167,17 +285,22 @@ formulaire.addEventListener('submit', function (evenement) {
     return; // on n'envoie rien tant qu'il y a des erreurs
   }
 
-  // Ici viendra l'envoi au serveur (partie 2d)
-    envoyer();
+  envoyer();
 });
 
 // Au chargement de la page
-verifierConnexion();
-chargerListes();
+async function demarrer() {
+  verifierConnexion();
+  await chargerListes();
+  restaurerBrouillon(); // après les listes : sinon la catégorie et le quartier n'existent pas encore
+}
+demarrer();
 
 // Quand on revient sur la page avec « Retour », Chrome la réaffiche telle quelle :
 // on remet le bouton et le message dans leur état normal
-window.addEventListener('pageshow', function () {
-  document.getElementById('envoyer').disabled = false;
-  message.hidden = true;
+window.addEventListener('pageshow', function (evenement) {
+  if (evenement.persisted) {
+    document.getElementById('envoyer').disabled = false;
+    message.hidden = true;
+  }
 });

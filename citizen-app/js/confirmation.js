@@ -50,6 +50,7 @@ async function charger() {
     ajouterLigne('Catégorie', s.categorie);
     ajouterLigne('Quartier', s.quartier);
     ajouterLigne('Adresse ou point de repère', s.adresse);
+    ajouterLigne('Photo', s.photo ? s.photo : 'Aucune');
     ajouterLigne('Statut', s.statut);
     ajouterLigne('Envoyé le', new Date(s.dateCreation).toLocaleString('fr-FR'));
     message.hidden = true;
