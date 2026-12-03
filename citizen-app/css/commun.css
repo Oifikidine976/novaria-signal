@@ -1,0 +1,98 @@
+/* commun.css — styles partagés par toutes les pages (mobile d'abord) */
+
+/* 1. Les couleurs du projet, définies une seule fois */
+:root {
+  --couleur-principale: #0b6e6e;  /* vert-bleu : contraste 6:1 sur blanc */
+  --couleur-texte: #1f2937;
+  --couleur-fond: #f5f5f5;
+  --couleur-erreur: #991b1b;
+}
+
+/* 2. La base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+/* 3. Le bandeau « Mode démonstration » (exigé par le cahier des charges) */
+.bandeau-demo {
+  margin: 0;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #fff3cd;
+  color: #5c4400;
+}
+
+/* 4. L'en-tête et le menu */
+header {
+  padding: 12px 16px;
+  background-color: var(--couleur-principale);
+  color: #ffffff;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+header nav a {
+  color: #ffffff;
+  font-weight: bold;
+  padding: 8px 0;  /* zone de clic plus grande pour le doigt */
+}
+
+/* 5. Le focus bien visible pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* 6. Les boutons, utilisés par toutes les pages (48 px de haut pour le doigt) */
+.bouton-principal,
+.bouton-secondaire {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;  /* pour les liens qui ressemblent à des boutons */
+  border: 2px solid var(--couleur-principale);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.bouton-principal {
+  background-color: var(--couleur-principale);
+  color: #ffffff;
+}
+
+.bouton-secondaire {
+  background-color: #ffffff;
+  color: var(--couleur-principale);
+}
+
+/* 7. Le contenu centré : une colonne de 600 px maximum sur grand écran */
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+}

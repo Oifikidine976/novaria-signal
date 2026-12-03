@@ -1,38 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>Test Novaria</title>
-</head>
-<body>
-  <h1>Test du faux serveur</h1>
-  <script type="module">
-        import { requete } from './js/api.js';
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accueil - Novaria Signal</title>
+    <link rel="stylesheet" href="css/commun.css" />
+    <link rel="stylesheet" href="css/mohamed.css" />
+  </head>
+  <body>
+    <p class="bandeau-demo">Mode démonstration : les données sont simulées</p>
 
-    // petite aide : lance une requête et affiche son nom, son code et sa réponse
-    async function test(nom, methode, chemin, corps) {
-      const r = await requete(methode, chemin, corps);
-      console.log(nom, r.status, r.donnees);
-    }
+    <header>
+      <h1>Novaria Signal</h1>
+      <nav aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="signaler.html">Signaler</a>
+        <a href="signalements.html">Signalements</a>
+        <a href="mes-signalements.html">Mes signalements</a>
+        <a href="connexion.html">Connexion</a>
+      </nav>
+    </header>
 
-    const signalement = {
-      titre: 'Trou dans la route',
-      description: 'Un grand trou au milieu de la chaussée, dangereux pour les scooters.',
-      categorie: 'Voirie',
-      quartier: 'Centre-ville',
-      adresse: 'Rue de la Mairie, devant la poste'
-    };
+    <main>
+      <h2>Un problème dans votre quartier ?</h2>
+      <p class="intro">
+        Nid-de-poule, lampadaire éteint, dépôt sauvage… Signalez-le en quelques
+        secondes depuis votre téléphone. Les services de la ville le prennent en
+        charge et vous suivez son avancement.
+      </p>
 
-    await test('1. Déconnexion (départ propre)', 'POST', '/auth/deconnexion');
-    await test('2. Signaler sans compte', 'POST', '/signalements', signalement);
-    await test('3. Inscription', 'POST', '/auth/inscription', { nom: 'Mohamed', email: 'mohamed@test.fr', motDePasse: 'motdepasse1' });
-    await test('4. Connexion, mauvais mot de passe', 'POST', '/auth/connexion', { email: 'mohamed@test.fr', motDePasse: 'faux' });
-    await test('5. Connexion correcte', 'POST', '/auth/connexion', { email: 'mohamed@test.fr', motDePasse: 'motdepasse1' });
-    await test('6. Qui est connecté ?', 'GET', '/auth/session');
-    await test('7. Signaler connecté', 'POST', '/signalements', signalement);
-    await test('8. Mes signalements', 'GET', '/me/signalements');
-    await test('9. Déconnexion', 'POST', '/auth/deconnexion');
-    await test('10. Mes signalements, déconnecté', 'GET', '/me/signalements');
-  </script>
-</body>
+      <a href="signaler.html" class="bouton-principal">Signaler un problème</a>
+      <a href="signalements.html" class="bouton-secondaire">Voir les signalements</a>
+
+      <section class="etapes" aria-labelledby="titre-etapes">
+        <h2 id="titre-etapes">Comment ça marche ?</h2>
+        <ol>
+          <li>Connectez-vous ou créez votre compte.</li>
+          <li>Décrivez le problème, ajoutez une photo et le lieu.</li>
+          <li>Suivez son traitement dans « Mes signalements ».</li>
+        </ol>
+      </section>
+    </main>
+  </body>
 </html>
