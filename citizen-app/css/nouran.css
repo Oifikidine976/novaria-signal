@@ -1,0 +1,115 @@
+/* nouran.css - styles de ma partie (mobile d'abord) */
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Formulaire de filtres */
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  padding: 0 10px;
+  font-size: 16px;
+  border: 1px solid #666666;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+/* Boutons (hauteur 48px pour le doigt) */
+.bouton-principal,
+.bouton-secondaire,
+.lien-detail {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #0b6e6e;
+  border-radius: 8px;
+}
+
+.bouton-principal {
+  background-color: #0b6e6e;
+  color: #ffffff;
+}
+
+.bouton-secondaire,
+.lien-detail {
+  background-color: #ffffff;
+  color: #0b6e6e;
+}
+
+/* Lien "Voir le détail" : un <a> n'est pas centré par défaut en hauteur */
+.lien-detail {
+  padding-top: 12px;
+  text-decoration: none;
+}
+
+/* Carte d'un signalement */
+.carte {
+  margin-bottom: 12px;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+/* Statuts : un texte + un symbole, la couleur n'est qu'un plus */
+.statut {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+.nouveau  { background-color: #dbeafe; color: #1e40af; }
+.pris     { background-color: #e0e7ff; color: #3730a3; }
+.encours  { background-color: #fef3c7; color: #92400e; }
+.resolu   { background-color: #dcfce7; color: #166534; }
+.rejete   { background-color: #fee2e2; color: #991b1b; }
+
+/* Messages d'état (chargement, vide, erreur) */
+.etat {
+  padding: 16px;
+  background-color: #eeeeee;
+  border-radius: 8px;
+}
+
+.erreur {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #991b1b;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pagination button {
+  width: auto;
+  padding: 0 12px;
+}
+
+/* Plus grand écran : on garde la colonne, avec plus d'air */
+@media (min-width: 768px) {
+  main {
+    padding: 32px;
+  }
+}
