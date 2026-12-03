@@ -113,3 +113,17 @@ select {
     padding: 32px;
   }
 }
+
+/* Page détail */
+.photo {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+#historique {
+  padding-left: 20px;
+}
+
+#historique li {
+  margin-bottom: 8px;
+}
