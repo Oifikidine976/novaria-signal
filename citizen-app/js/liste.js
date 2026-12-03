@@ -90,6 +90,7 @@ async function charger() {
   const monNumero = numeroRecherche;
   const filtres = lireFiltres();
   afficherRappel(filtres);
+  sessionStorage.setItem("filtresListe", JSON.stringify(filtres)); // pour le retour depuis le détail
   montrerEtat("chargement");
 
   try {
@@ -156,5 +157,14 @@ document.getElementById("suivant").addEventListener("click", function () {
   }
 });
 
-// Au chargement de la page
+// Au chargement de la page : on remet les derniers filtres et la dernière page
+const sauvegarde = sessionStorage.getItem("filtresListe");
+if (sauvegarde) {
+  const f = JSON.parse(sauvegarde);
+  document.getElementById("mot").value = f.mot;
+  document.getElementById("categorie").value = f.categorie;
+  document.getElementById("quartier").value = f.quartier;
+  document.getElementById("statut").value = f.statut;
+  pageCourante = f.page;
+}
 charger();
