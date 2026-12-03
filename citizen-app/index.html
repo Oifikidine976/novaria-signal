@@ -7,12 +7,32 @@
 <body>
   <h1>Test du faux serveur</h1>
   <script type="module">
-    import { requete } from './js/api.js';
+        import { requete } from './js/api.js';
 
-    console.log(await requete('GET', '/referentiels'));
-    console.log(await requete('GET', '/signalements'));
-    console.log(await requete('GET', '/signalements/3'));
-    console.log(await requete('POST', '/signalements', { titre: 'Test' }));
+    // petite aide : lance une requête et affiche son nom, son code et sa réponse
+    async function test(nom, methode, chemin, corps) {
+      const r = await requete(methode, chemin, corps);
+      console.log(nom, r.status, r.donnees);
+    }
+
+    const signalement = {
+      titre: 'Trou dans la route',
+      description: 'Un grand trou au milieu de la chaussée, dangereux pour les scooters.',
+      categorie: 'Voirie',
+      quartier: 'Centre-ville',
+      adresse: 'Rue de la Mairie, devant la poste'
+    };
+
+    await test('1. Déconnexion (départ propre)', 'POST', '/auth/deconnexion');
+    await test('2. Signaler sans compte', 'POST', '/signalements', signalement);
+    await test('3. Inscription', 'POST', '/auth/inscription', { nom: 'Mohamed', email: 'mohamed@test.fr', motDePasse: 'motdepasse1' });
+    await test('4. Connexion, mauvais mot de passe', 'POST', '/auth/connexion', { email: 'mohamed@test.fr', motDePasse: 'faux' });
+    await test('5. Connexion correcte', 'POST', '/auth/connexion', { email: 'mohamed@test.fr', motDePasse: 'motdepasse1' });
+    await test('6. Qui est connecté ?', 'GET', '/auth/session');
+    await test('7. Signaler connecté', 'POST', '/signalements', signalement);
+    await test('8. Mes signalements', 'GET', '/me/signalements');
+    await test('9. Déconnexion', 'POST', '/auth/deconnexion');
+    await test('10. Mes signalements, déconnecté', 'GET', '/me/signalements');
   </script>
 </body>
 </html>
