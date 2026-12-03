@@ -15,3 +15,61 @@
 .etapes li {
   margin-bottom: 8px;
 }
+
+/* Formulaire de signalement */
+.champ {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 1px solid #666666;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.aide {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.erreur-champ {
+  margin: 4px 0 0;
+  font-weight: bold;
+  color: var(--couleur-erreur);
+}
+
+.erreur-champ:empty {
+  display: none;  /* pas de place vide quand il n'y a pas d'erreur */
+}
+
+/* Un champ en erreur : bordure rouge ET message écrit (pas la couleur seule) */
+[aria-invalid="true"] {
+  border: 2px solid var(--couleur-erreur);
+}
+
+.message {
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background-color: #eeeeee;
+}
+
+.message.erreur {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid var(--couleur-erreur);
+}

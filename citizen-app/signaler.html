@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signaler un problème - Novaria Signal</title>
+    <link rel="stylesheet" href="css/commun.css" />
+    <link rel="stylesheet" href="css/mohamed.css" />
+  </head>
+  <body>
+    <p class="bandeau-demo">Mode démonstration : les données sont simulées</p>
+
+    <header>
+      <h1>Novaria Signal</h1>
+      <nav aria-label="Menu principal">
+        <a href="index.html">Accueil</a>
+        <a href="signaler.html" aria-current="page">Signaler</a>
+        <a href="signalements.html">Signalements</a>
+        <a href="mes-signalements.html">Mes signalements</a>
+        <a href="connexion.html">Connexion</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Signaler un problème</h2>
+      <p>Les champs marqués d'une * sont obligatoires.</p>
+
+      <!-- Message général : envoi en cours, erreur serveur… -->
+      <div id="message" class="message" role="status" hidden></div>
+
+      <form id="formulaire" novalidate>
+        <div class="champ">
+          <label for="titre">Titre *</label>
+          <input type="text" id="titre" name="titre" maxlength="100"
+                 aria-describedby="aide-titre erreur-titre" />
+          <p id="aide-titre" class="aide">Entre 5 et 100 caractères.</p>
+          <p id="erreur-titre" class="erreur-champ"></p>
+        </div>
+
+        <div class="champ">
+          <label for="description">Description *</label>
+          <textarea id="description" name="description" rows="5" maxlength="1000"
+                    aria-describedby="aide-description erreur-description"></textarea>
+          <p id="aide-description" class="aide">Entre 20 et 1 000 caractères.</p>
+          <p id="erreur-description" class="erreur-champ"></p>
+        </div>
+
+        <div class="champ">
+          <label for="categorie">Catégorie *</label>
+          <select id="categorie" name="categorie" aria-describedby="erreur-categorie">
+            <option value="">Choisissez une catégorie</option>
+          </select>
+          <p id="erreur-categorie" class="erreur-champ"></p>
+        </div>
+
+        <div class="champ">
+          <label for="quartier">Quartier *</label>
+          <select id="quartier" name="quartier" aria-describedby="erreur-quartier">
+            <option value="">Choisissez un quartier</option>
+          </select>
+          <p id="erreur-quartier" class="erreur-champ"></p>
+        </div>
+
+        <div class="champ">
+          <label for="adresse">Adresse ou point de repère *</label>
+          <input type="text" id="adresse" name="adresse" maxlength="200"
+                 aria-describedby="aide-adresse erreur-adresse" />
+          <p id="aide-adresse" class="aide">Ex. « Rue de la Mairie, devant la poste ».</p>
+          <p id="erreur-adresse" class="erreur-champ"></p>
+          <button type="button" id="localiser" class="bouton-secondaire">
+            Utiliser ma position
+          </button>
+        </div>
+
+        <div class="champ">
+          <label for="photo">Photo (facultative)</label>
+          <input type="file" id="photo" name="photo"
+                 accept="image/jpeg,image/png" capture="environment"
+                 aria-describedby="aide-photo erreur-photo" />
+          <p id="aide-photo" class="aide">Formats JPEG ou PNG, 5 Mo maximum.</p>
+          <p id="erreur-photo" class="erreur-champ"></p>
+        </div>
+
+        <button type="submit" id="envoyer" class="bouton-principal">
+          Envoyer le signalement
+        </button>
+      </form>
+    </main>
+
+    <script type="module" src="js/signaler.js"></script>
+  </body>
+</html>
