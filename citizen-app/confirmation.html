@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signalement envoyé - Novaria Signal</title>
+    <link rel="stylesheet" href="css/commun.css" />
+    <link rel="stylesheet" href="css/mohamed.css" />
+  </head>
+  <body>
+    <p class="bandeau-demo">Mode démonstration : les données sont simulées</p>
+
+    <header>
+      <h1>Novaria Signal</h1>
+      <nav aria-label="Menu principal">
+        <a href="index.html">Accueil</a>
+        <a href="signaler.html">Signaler</a>
+        <a href="signalements.html">Signalements</a>
+        <a href="mes-signalements.html">Mes signalements</a>
+        <a href="connexion.html">Connexion</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Le message d'état : chargement, erreur, introuvable -->
+      <div id="message" class="message" role="status">Chargement de votre signalement…</div>
+
+      <!-- Le résultat, caché tant qu'on n'a pas la réponse du serveur -->
+      <section id="resultat" hidden>
+        <h2>Signalement envoyé</h2>
+        <p class="numero">Numéro de suivi : <strong id="numero"></strong></p>
+        <dl id="details" class="details"></dl>
+
+        <a href="mes-signalements.html" class="bouton-principal">Suivre mes signalements</a>
+        <a href="signaler.html" class="bouton-secondaire">Faire un autre signalement</a>
+      </section>
+
+      <button type="button" id="reessayer" class="bouton-secondaire" hidden>Réessayer</button>
+    </main>
+
+    <script type="module" src="js/confirmation.js"></script>
+  </body>
+</html>

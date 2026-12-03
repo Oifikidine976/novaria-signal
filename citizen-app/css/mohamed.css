@@ -73,3 +73,22 @@ textarea {
   color: #7f1d1d;
   border: 1px solid var(--couleur-erreur);
 }
+
+/* Confirmation */
+.numero {
+  font-size: 20px;
+}
+
+.details {
+  padding: 16px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.details dt {
+  font-weight: bold;
+}
+
+.details dd {
+  margin: 0 0 12px;
+}
