@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détail d'un signalement - Novaria Signal</title>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/nouran.css">
+</head>
+<body>
+
+  <header>
+    <h1>Novaria Signal</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="signalements.html">Signalements</a>
+      <a href="mes-signalements.html">Mes signalements</a>
+      <a href="connexion.html">Connexion</a>
+    </nav>
+  </header>
+
+  <main>
+    <a href="signalements.html" class="lien-detail">← Retour à la liste</a>
+
+    <section id="detail" aria-live="polite" aria-busy="false">
+
+      <!-- États : chargement et erreur (cachés au départ) -->
+      <p id="etat-chargement" class="etat" hidden>Chargement du signalement…</p>
+
+      <div id="etat-erreur" class="etat erreur" hidden>
+        <p id="message-erreur">Une erreur est survenue.</p>
+        <button type="button" id="reessayer" class="bouton-secondaire">Réessayer</button>
+      </div>
+
+      <!-- État résultat : le JS remplit les textes -->
+      <article id="contenu" class="carte" hidden>
+        <h2 id="titre"></h2>
+        <p><span id="statut" class="statut"></span></p>
+        <p id="lieu"></p>
+        <p id="date"></p>
+        <p id="description"></p>
+        <img id="photo" class="photo" alt="Photo du signalement" hidden>
+
+        <h3>Historique</h3>
+        <ul id="historique"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="js/detail.js"></script>
+</body>
+</html>
