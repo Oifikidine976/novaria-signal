@@ -46,7 +46,7 @@ async function verifierConnexion() {
     message.hidden = false;
 
     const lien = document.createElement('a');
-    lien.href = 'connexion.html';
+    lien.href = 'connexion.html?retour=signaler.html';
     lien.textContent = 'Se connecter ou créer un compte';
     message.append(lien);
   } else {
@@ -253,8 +253,12 @@ async function envoyer() {
         afficherErreur(champ, erreurs[champ]);
       }
       afficherMessage('Certains champs sont à corriger.', true);
-    } else if (reponse.status === 401) {
-      afficherMessage('Votre session a expiré. Reconnectez-vous pour envoyer votre signalement.', true);
+       } else if (reponse.status === 401) {
+      afficherMessage('Votre session a expiré. Votre saisie est conservée. ', true);
+      const lien = document.createElement('a');
+      lien.href = 'connexion.html?retour=signaler.html';
+      lien.textContent = 'Se reconnecter';
+      message.append(lien);
     } else {
       afficherMessage('Le service est indisponible. Votre saisie est conservée : réessayez dans un instant.', true);
     }
