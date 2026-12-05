@@ -25,6 +25,13 @@ function montrerEtat(etat) {
   compte.setAttribute("aria-busy", etat === "chargement");
 }
 
+// Affiche "Connecté : nom (e-mail)"
+function afficherConnecte(utilisateur) {
+  nomConnecte.textContent =
+    "Connecté : " + utilisateur.nom + " (" + utilisateur.email + ")";
+  montrerEtat("connecte");
+}
+
 // Demande au serveur si on est déjà connecté (GET /auth/session)
 async function verifierSession() {
   montrerEtat("chargement");
@@ -35,9 +42,7 @@ async function verifierSession() {
         window.location.href = pageRetour;
         return;
       }
-      nomConnecte.textContent =
-        "Connecté : " + donnees.nom + " (" + donnees.email + ")";
-      montrerEtat("connecte");
+      afficherConnecte(donnees);
     } else if (status === 401) {
       montrerEtat("formulaires");
     } else {
@@ -86,6 +91,14 @@ function afficherErreur(form, status, donnees) {
   if (premier) premier.focus(); // le focus va sur le premier champ en erreur
 }
 
+// Le compte existe mais la connexion automatique a échoué
+function messageCompteCree(form) {
+  const zone = form.querySelector(".message-form");
+  zone.textContent =
+    "Votre compte est créé, mais la connexion a échoué. Connectez-vous avec le formulaire « Se connecter ».";
+  zone.hidden = false;
+}
+
 // Envoi d'un formulaire (connexion ou inscription)
 async function soumettre(e, chemin) {
   e.preventDefault();
@@ -100,6 +113,7 @@ async function soumettre(e, chemin) {
     if (champ.name) corps[champ.name] = champ.value;
   }
 
+  let compteCree = false;
   bouton.disabled = true; // pas de double clic
   bouton.textContent = "Envoi en cours…";
   try {
@@ -107,6 +121,7 @@ async function soumettre(e, chemin) {
 
     // Après une inscription réussie, on se connecte avec les mêmes identifiants
     if (chemin === "/auth/inscription" && (status === 200 || status === 201)) {
+      compteCree = true;
       ({ status, donnees } = await requete("POST", "/auth/connexion", {
         email: corps.email,
         motDePasse: corps.motDePasse,
@@ -117,13 +132,19 @@ async function soumettre(e, chemin) {
       if (pageRetour) {
         window.location.href = pageRetour;
       } else {
-        verifierSession();
+        afficherConnecte(donnees); // réponse du serveur : on n'a pas besoin de redemander la session
       }
+    } else if (compteCree) {
+      messageCompteCree(form);
     } else {
       afficherErreur(form, status, donnees);
     }
   } catch (erreur) {
-    afficherErreur(form, 0, null);
+    if (compteCree) {
+      messageCompteCree(form);
+    } else {
+      afficherErreur(form, 0, null);
+    }
   }
   bouton.disabled = false;
   bouton.textContent = texteBouton;
