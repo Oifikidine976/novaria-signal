@@ -58,7 +58,7 @@ function afficher(s) {
   // La photo n'existe pas toujours
   const photo = document.getElementById("photo");
   photo.hidden = !s.photo;
-  if (s.photo) photo.src = s.photo;
+  if (s.photo) photo.textContent = "Photo jointe : " + s.photo;
 
   // Historique : une ligne par changement de statut
   const historique = document.getElementById("historique");
@@ -67,7 +67,11 @@ function afficher(s) {
     const ligne = document.createElement("li");
     const pastille = document.createElement("span");
     remplirStatut(pastille, h.statut);
-    ligne.append(formaterDate(h.date) + " · ", pastille);
+    ligne.append(
+      formaterDate(h.date) + " · ",
+      pastille,
+      h.texte ? " " + h.texte : "",
+    );
     historique.append(ligne);
   }
 }

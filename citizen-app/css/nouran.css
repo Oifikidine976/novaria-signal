@@ -1,12 +1,7 @@
-/* nouran.css - styles de ma partie (mobile d'abord) */
+/* nouran.css - styles de mes pages (mobile d'abord) */
+/* Les boutons et main sont maintenant dans commun.css */
 
-main {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
-/* Formulaire de filtres */
+/* Champs de formulaire */
 label {
   display: block;
   margin-top: 12px;
@@ -23,38 +18,6 @@ select {
   border: 1px solid #666666;
   border-radius: 8px;
   background-color: #ffffff;
-}
-
-/* Boutons (hauteur 48px pour le doigt) */
-.bouton-principal,
-.bouton-secondaire,
-.lien-detail {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  margin-top: 12px;
-  font-size: 16px;
-  font-weight: bold;
-  text-align: center;
-  border: 2px solid #0b6e6e;
-  border-radius: 8px;
-}
-
-.bouton-principal {
-  background-color: #0b6e6e;
-  color: #ffffff;
-}
-
-.bouton-secondaire,
-.lien-detail {
-  background-color: #ffffff;
-  color: #0b6e6e;
-}
-
-/* Lien "Voir le détail" : un <a> n'est pas centré par défaut en hauteur */
-.lien-detail {
-  padding-top: 12px;
-  text-decoration: none;
 }
 
 /* Carte d'un signalement */
@@ -94,6 +57,17 @@ select {
   border: 1px solid #991b1b;
 }
 
+/* Erreur sous un champ */
+.erreur-champ {
+  margin: 4px 0 0;
+  font-weight: bold;
+  color: var(--couleur-erreur);
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--couleur-erreur);
+}
+
 /* Pagination */
 .pagination {
   display: flex;
@@ -104,26 +78,33 @@ select {
 
 .pagination button {
   width: auto;
+  margin-top: 0;
   padding: 0 12px;
 }
 
-/* Plus grand écran : on garde la colonne, avec plus d'air */
-@media (min-width: 768px) {
-  main {
-    padding: 32px;
-  }
-}
-
 /* Page détail */
-.photo {
-  max-width: 100%;
-  border-radius: 8px;
-}
-
 #historique {
   padding-left: 20px;
 }
 
 #historique li {
   margin-bottom: 8px;
+}
+
+/* Compteurs de mes signalements */
+#compteurs {
+  padding: 0;
+  list-style: none;
+}
+
+#compteurs li {
+  margin-bottom: 8px;
+}
+
+/* Plus grand écran : plus d'air autour de la colonne */
+@media (min-width: 768px) {
+  .carte,
+  .etat {
+    padding: 20px;
+  }
 }

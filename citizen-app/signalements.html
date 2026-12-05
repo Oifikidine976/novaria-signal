@@ -1,101 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Signalements - Novaria Signal</title>
-    <link rel="stylesheet" href="css/commun.css" />
-    <link rel="stylesheet" href="css/nouran.css" />
-  </head>
-  <body>
-    <header>
-      <h1>Novaria Signal</h1>
-      <nav>
-        <a href="index.html">Accueil</a>
-        <a href="signalements.html">Signalements</a>
-        <a href="mes-signalements.html">Mes signalements</a>
-        <a href="connexion.html">Connexion</a>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signalements - Novaria Signal</title>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/nouran.css">
+</head>
+<body>
 
-    <main>
-      <h2>Signalements</h2>
+  <p class="bandeau-demo">Mode démonstration : les données sont simulées</p>
 
-      <!-- Filtres : chaque champ a son label -->
-      <form id="filtres">
-        <label for="mot">Mot-clé</label>
-        <input type="search" id="mot" placeholder="Ex. lampadaire" />
+  <header>
+    <h1>Novaria Signal</h1>
+    <nav aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="signaler.html">Signaler</a>
+      <a href="signalements.html" aria-current="page">Signalements</a>
+      <a href="mes-signalements.html">Mes signalements</a>
+      <a href="connexion.html">Connexion</a>
+    </nav>
+  </header>
 
-        <label for="categorie">Catégorie</label>
-        <select id="categorie">
-          <option value="">Toutes</option>
-          <option>Voirie</option>
-          <option>Éclairage public</option>
-          <option>Déchets</option>
-          <option>Mobilier urbain</option>
-          <option>Circulation</option>
-        </select>
+  <main>
+    <h2>Signalements</h2>
 
-        <label for="quartier">Quartier</label>
-        <select id="quartier">
-          <option value="">Tous</option>
-          <option>Centre-ville</option>
-          <option>Port</option>
-          <option>Les Lilas</option>
-        </select>
+    <!-- Filtres : chaque champ a son label -->
+    <form id="filtres">
+      <label for="mot">Mot-clé</label>
+      <input type="search" id="mot" placeholder="Ex. lampadaire">
 
-        <label for="statut">Statut</label>
-        <select id="statut">
-          <option value="">Tous</option>
-          <option>Nouveau</option>
-          <option>Pris en charge</option>
-          <option>En cours</option>
-          <option>Résolu</option>
-          <option>Rejeté</option>
-        </select>
+      <label for="categorie">Catégorie</label>
+      <select id="categorie">
+        <option value="">Toutes</option>
+        <option>Voirie</option>
+        <option>Éclairage public</option>
+        <option>Déchets</option>
+        <option>Mobilier urbain</option>
+        <option>Circulation</option>
+      </select>
 
-        <button type="submit" class="bouton-principal">Rechercher</button>
-        <button type="reset" class="bouton-secondaire">Réinitialiser</button>
-      </form>
+      <label for="quartier">Quartier</label>
+      <select id="quartier">
+        <option value="">Tous</option>
+      </select>
 
-      <p id="rappel">Filtres actifs : aucun</p>
+      <label for="statut">Statut</label>
+      <select id="statut">
+        <option value="">Tous</option>
+        <option>Nouveau</option>
+        <option>Pris en charge</option>
+        <option>En cours</option>
+        <option>Résolu</option>
+        <option>Rejeté</option>
+      </select>
 
-      <!-- Zone de la liste : le JS changera son contenu -->
-      <section id="liste" aria-live="polite" aria-busy="false">
-        <!-- Les 3 états (cachés pour l'instant) -->
-        <p id="etat-chargement" class="etat" hidden>
-          Chargement des signalements…
-        </p>
+      <button type="submit" class="bouton-principal">Rechercher</button>
+      <button type="reset" class="bouton-secondaire">Réinitialiser</button>
+    </form>
 
-        <div id="etat-vide" class="etat" hidden>
-          <p>Aucun signalement pour ces filtres.</p>
-          <button type="button" id="reinitialiser" class="bouton-secondaire">
-            Réinitialiser les filtres
-          </button>
-        </div>
+    <p id="rappel">Filtres actifs : aucun</p>
 
-        <div id="etat-erreur" class="etat erreur" hidden>
-          <p>Le serveur ne répond pas. Vos filtres sont conservés.</p>
-          <button type="button" id="reessayer" class="bouton-secondaire">
-            Réessayer
-          </button>
-        </div>
+    <!-- Zone de la liste : le JS changera son contenu -->
+    <section id="liste" aria-live="polite" aria-busy="false">
 
-        <!-- Les cartes des signalements seront ajoutées ici par liste.js -->
-      </section>
+      <!-- Les 3 états (cachés pour l'instant) -->
+      <p id="etat-chargement" class="etat" hidden>Chargement des signalements…</p>
 
-      <!-- Pagination -->
-      <nav class="pagination" aria-label="Pagination">
-        <button type="button" id="precedent" class="bouton-secondaire">
-          Précédent
-        </button>
-        <span id="page-info">Page 1 sur 1</span>
-        <button type="button" id="suivant" class="bouton-secondaire">
-          Suivant
-        </button>
-      </nav>
-    </main>
+      <div id="etat-vide" class="etat" hidden>
+        <p>Aucun signalement pour ces filtres.</p>
+        <button type="button" id="reinitialiser" class="bouton-secondaire">Réinitialiser les filtres</button>
+      </div>
 
-    <script type="module" src="js/liste.js"></script>
-  </body>
+      <div id="etat-erreur" class="etat erreur" hidden>
+        <p>Le serveur ne répond pas. Vos filtres sont conservés.</p>
+        <button type="button" id="reessayer" class="bouton-secondaire">Réessayer</button>
+      </div>
+
+      <!-- Les cartes des signalements seront ajoutées ici par liste.js -->
+    </section>
+
+    <!-- Pagination -->
+    <nav class="pagination" aria-label="Pagination">
+      <button type="button" id="precedent" class="bouton-secondaire">Précédent</button>
+      <span id="page-info">Page 1 sur 1</span>
+      <button type="button" id="suivant" class="bouton-secondaire">Suivant</button>
+    </nav>
+  </main>
+
+  <script type="module" src="js/liste.js"></script>
+</body>
 </html>

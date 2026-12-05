@@ -9,10 +9,13 @@
 </head>
 <body>
 
+  <p class="bandeau-demo">Mode démonstration : les données sont simulées</p>
+
   <header>
     <h1>Novaria Signal</h1>
-    <nav>
+    <nav aria-label="Menu principal">
       <a href="index.html">Accueil</a>
+      <a href="signaler.html">Signaler</a>
       <a href="signalements.html">Signalements</a>
       <a href="mes-signalements.html">Mes signalements</a>
       <a href="connexion.html">Connexion</a>
@@ -20,7 +23,7 @@
   </header>
 
   <main>
-    <a href="signalements.html" class="lien-detail">← Retour à la liste</a>
+    <a href="signalements.html" class="bouton-secondaire">← Retour à la liste</a>
 
     <section id="detail" aria-live="polite" aria-busy="false">
 
@@ -39,7 +42,7 @@
         <p id="lieu"></p>
         <p id="date"></p>
         <p id="description"></p>
-        <img id="photo" class="photo" alt="Photo du signalement" hidden>
+        <p id="photo" hidden></p>
 
         <h3>Historique</h3>
         <ul id="historique"></ul>

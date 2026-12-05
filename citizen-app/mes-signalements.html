@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes signalements - Novaria Signal</title>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/nouran.css">
+</head>
+<body>
+
+  <p class="bandeau-demo">Mode démonstration : les données sont simulées</p>
+
+  <header>
+    <h1>Novaria Signal</h1>
+    <nav aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="signaler.html">Signaler</a>
+      <a href="signalements.html">Signalements</a>
+      <a href="mes-signalements.html" aria-current="page">Mes signalements</a>
+      <a href="connexion.html">Connexion</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Mes signalements</h2>
+
+    <section id="zone" aria-live="polite" aria-busy="false">
+
+      <!-- Les 4 états cachés -->
+      <p id="etat-chargement" class="etat" hidden>Chargement de vos signalements…</p>
+
+      <div id="etat-vide" class="etat" hidden>
+        <p>Vous n'avez encore fait aucun signalement.</p>
+        <a href="signaler.html" class="bouton-secondaire">Signaler un problème</a>
+      </div>
+
+      <div id="etat-erreur" class="etat erreur" hidden>
+        <p>Le serveur ne répond pas. Vos signalements n'ont pas pu être chargés.</p>
+        <button type="button" id="reessayer" class="bouton-secondaire">Réessayer</button>
+      </div>
+
+      <div id="etat-non-connecte" class="etat" hidden>
+        <p>Connectez-vous pour voir vos signalements.</p>
+        <a href="connexion.html?retour=mes-signalements.html" class="bouton-secondaire">Se connecter</a>
+      </div>
+
+      <!-- Résultat : compteurs puis cartes -->
+      <div id="resultat" hidden>
+        <p id="total"></p>
+        <h3>Par statut</h3>
+        <ul id="compteurs"></ul>
+        <div id="cartes"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/mes-signalements.js"></script>
+</body>
+</html>

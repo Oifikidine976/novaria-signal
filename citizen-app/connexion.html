@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion - Novaria Signal</title>
+  <link rel="stylesheet" href="css/commun.css">
+  <link rel="stylesheet" href="css/nouran.css">
+</head>
+<body>
+
+  <p class="bandeau-demo">Mode démonstration : les données sont simulées</p>
+
+  <header>
+    <h1>Novaria Signal</h1>
+    <nav aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="signaler.html">Signaler</a>
+      <a href="signalements.html">Signalements</a>
+      <a href="mes-signalements.html">Mes signalements</a>
+      <a href="connexion.html" aria-current="page">Connexion</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Mon compte</h2>
+
+    <section id="compte" aria-live="polite" aria-busy="false">
+
+      <p id="etat-chargement" class="etat" hidden>Vérification de votre connexion…</p>
+
+      <div id="etat-erreur" class="etat erreur" hidden>
+        <p>Impossible de vérifier votre connexion : le serveur ne répond pas.</p>
+        <button type="button" id="reessayer" class="bouton-secondaire">Réessayer</button>
+      </div>
+
+      <!-- Si on est connecté -->
+      <div id="zone-connecte" class="carte" hidden>
+        <p id="nom-connecte"></p>
+        <p id="message-deconnexion" class="erreur" role="alert" hidden></p>
+        <a href="mes-signalements.html" class="bouton-secondaire">Voir mes signalements</a>
+        <button type="button" id="deconnexion" class="bouton-secondaire">Se déconnecter</button>
+      </div>
+
+      <!-- Si on n'est pas connecté : deux formulaires -->
+      <div id="formulaires" hidden>
+        <h3>Se connecter</h3>
+        <form id="form-connexion">
+          <p class="message-form erreur" role="alert" hidden></p>
+
+          <label for="con-email">E-mail</label>
+          <input type="email" id="con-email" name="email" autocomplete="email" required aria-describedby="con-email-erreur">
+          <p id="con-email-erreur" class="erreur-champ"></p>
+
+          <label for="con-mdp">Mot de passe</label>
+          <input type="password" id="con-mdp" name="motDePasse" autocomplete="current-password" required aria-describedby="con-mdp-erreur">
+          <p id="con-mdp-erreur" class="erreur-champ"></p>
+
+          <button type="submit" class="bouton-principal">Se connecter</button>
+        </form>
+
+        <h3>Créer un compte</h3>
+        <form id="form-inscription">
+          <p class="message-form erreur" role="alert" hidden></p>
+
+          <label for="ins-nom">Nom</label>
+          <input type="text" id="ins-nom" name="nom" autocomplete="name" required aria-describedby="ins-nom-erreur">
+          <p id="ins-nom-erreur" class="erreur-champ"></p>
+
+          <label for="ins-email">E-mail</label>
+          <input type="email" id="ins-email" name="email" autocomplete="email" required aria-describedby="ins-email-erreur">
+          <p id="ins-email-erreur" class="erreur-champ"></p>
+
+          <label for="ins-mdp">Mot de passe</label>
+          <input type="password" id="ins-mdp" name="motDePasse" autocomplete="new-password" required aria-describedby="ins-mdp-erreur">
+          <p id="ins-mdp-erreur" class="erreur-champ"></p>
+
+          <button type="submit" class="bouton-principal">Créer mon compte</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/connexion.js"></script>
+</body>
+</html>

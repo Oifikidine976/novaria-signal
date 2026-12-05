@@ -54,7 +54,7 @@ function creerCarte(s) {
   pStatut.append(pastille);
 
   const lien = document.createElement("a");
-  lien.className = "lien-detail";
+  lien.className = "bouton-secondaire";
   lien.href = "detail.html?id=" + s.id;
   lien.textContent = "Voir le détail";
 
@@ -125,6 +125,26 @@ async function charger() {
   }
 }
 
+// Remplit la liste des quartiers avec GET /referentiels (3 essais car le serveur bugue parfois)
+async function chargerQuartiers() {
+  const select = document.getElementById("quartier");
+  for (let essai = 0; essai < 3; essai++) {
+    try {
+      const { status, donnees } = await requete("GET", "/referentiels");
+      if (status === 200 && donnees) {
+        for (const nom of donnees.quartiers) {
+          const option = document.createElement("option");
+          option.textContent = nom;
+          select.append(option);
+        }
+        return;
+      }
+    } catch (erreur) {
+      // on réessaie
+    }
+  }
+}
+
 // Les boutons
 formulaire.addEventListener("submit", function (e) {
   e.preventDefault(); // pas de rechargement de la page
@@ -157,7 +177,8 @@ document.getElementById("suivant").addEventListener("click", function () {
   }
 });
 
-// Au chargement de la page : on remet les derniers filtres et la dernière page
+// Au chargement de la page : on charge les quartiers, puis on remet les derniers filtres et la dernière page
+await chargerQuartiers();
 const sauvegarde = sessionStorage.getItem("filtresListe");
 if (sauvegarde) {
   const f = JSON.parse(sauvegarde);
