@@ -112,3 +112,42 @@ button:disabled {
   color: #7f1d1d;
   border: 1px solid var(--couleur-erreur);
 }
+
+/* Formulaires */
+.carte-formulaire {
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 1px solid #666666;
+  border-radius: 8px;
+}
+
+.carte-formulaire .bouton-principal {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.agent-connecte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
