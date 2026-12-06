@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nom": "Awa Hassani", "email": "agent@novaria.fr", "motDePasse": "agent1234", "role": "agent" },
+  { "id": 2, "nom": "Paul Martin", "email": "responsable@novaria.fr", "motDePasse": "respo1234", "role": "responsable" },
+  { "id": 3, "nom": "Inès Habitante", "email": "citoyen@novaria.fr", "motDePasse": "citoyen1234", "role": "citoyen" }
+]
