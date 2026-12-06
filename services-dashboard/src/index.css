@@ -151,3 +151,31 @@ textarea {
   align-items: center;
   gap: 12px;
 }
+
+/* Actions sur un signalement */
+.actions form {
+  margin-bottom: 16px;
+}
+
+.actions fieldset {
+  margin-top: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.actions fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-weight: normal;
+}
+
+.actions fieldset input {
+  width: auto;
+  min-height: auto;
+}
+
+.commentaires li {
+  margin-bottom: 12px;
+}

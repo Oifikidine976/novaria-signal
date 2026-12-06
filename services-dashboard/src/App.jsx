@@ -8,6 +8,7 @@ import ListeSignalements from './pages/ListeSignalements.jsx';
 import DetailSignalement from './pages/DetailSignalement.jsx';
 import Statistiques from './pages/Statistiques.jsx';
 import PageIntrouvable from './pages/PageIntrouvable.jsx';
+import TestActions from './pages/TestActions.jsx';
 
 export default function App() {
 
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/signalements/:id" element={<DetailSignalement />} />
           <Route path="/statistiques" element={<Statistiques />} />
           <Route path="*" element={<PageIntrouvable />} />
+          <Route path="/test-actions/:id" element={<TestActions />} />
         </Routes>
       </main>
     </>
