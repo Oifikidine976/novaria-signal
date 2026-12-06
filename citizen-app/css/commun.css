@@ -96,3 +96,7 @@ main {
   margin: 0 auto;
   padding: 16px;
 }
+/* 8. Un élément marqué hidden reste caché, même s'il a une classe avec display: block (ex. bouton Réessayer) */
+[hidden] {
+  display: none !important;
+}
