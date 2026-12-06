@@ -29,7 +29,7 @@ export async function requete(methode, chemin, corps) {
   try {
     const reponse = await client.request({ method: methode, url: chemin, data: corps });
     return { status: reponse.status, donnees: reponse.data };
-  } catch (erreur) {
+  } catch  {
     // Pas de réponse du tout (réseau coupé) : on le traite comme un service indisponible
     return { status: 503, donnees: null };
   }
