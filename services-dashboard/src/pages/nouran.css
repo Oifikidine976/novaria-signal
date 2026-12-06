@@ -1,0 +1,137 @@
+/* nouran.css - styles de mes pages : liste, fiche, statistiques (grand écran, utilisable à 768 px) */
+
+/* Filtres de la liste */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.filtres > div {
+  flex: 1 1 180px;
+}
+
+.rappel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+/* Tableau : il défile dans sa boîte si l'écran est étroit (pas de défilement de la page) */
+.tableau-defilant {
+  overflow-x: auto;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.tableau th,
+.tableau td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.tableau th {
+  background-color: #e5eceb;
+}
+
+/* Un lien qui ressemble à un bouton */
+.lien-bouton {
+  display: inline-block;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Statuts : un symbole + un texte, la couleur n'est qu'un plus */
+.statut {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+.nouveau { background-color: #dbeafe; color: #1e40af; }
+.pris    { background-color: #e0e7ff; color: #3730a3; }
+.encours { background-color: #fef3c7; color: #92400e; }
+.resolu  { background-color: #dcfce7; color: #166534; }
+.rejete  { background-color: #fee2e2; color: #991b1b; }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Fiche détaillée */
+.fiche {
+  margin: 16px 0;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.fiche dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 16px;
+}
+
+.fiche dt {
+  font-weight: bold;
+}
+
+.fiche dd {
+  margin: 0;
+}
+
+.historique li {
+  margin-bottom: 8px;
+}
+
+/* Statistiques */
+.indicateurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.indicateur {
+  flex: 1 1 220px;
+  padding: 16px;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.indicateur p {
+  margin: 0;
+}
+
+.indicateur .valeur {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--couleur-principale);
+}
+
+.graphique {
+  margin: 24px 0;
+  padding: 16px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.graphique summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
